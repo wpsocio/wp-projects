@@ -57,27 +57,27 @@ msgstr ""
 
 #: js/settings/ui/p2tg/message-keyboard.tsx:59
 #: includes/restApi/SettingsController.php:136
-#: languages/wptelegram-js-translations.php:688
+#: languages/wptelegram-js-translations.php:691
 msgid "View Post"
 msgstr "Shiheni Postimin"
 
 #: js/settings/services/fields.ts:21
-#: languages/wptelegram-js-translations.php:582
+#: languages/wptelegram-js-translations.php:585
 msgid "Inline button text"
 msgstr "Tekst butoni brendazi"
 
 #: js/settings/services/fields.ts:22
-#: languages/wptelegram-js-translations.php:585
+#: languages/wptelegram-js-translations.php:588
 msgid "Inline button URL"
 msgstr ""
 
 #: js/settings/services/fields.ts:23
-#: languages/wptelegram-js-translations.php:588
+#: languages/wptelegram-js-translations.php:591
 msgid "Add Inline URL Button"
 msgstr "Shtoni Buton URL-je Brendazi"
 
 #: js/settings/services/fields.ts:24
-#: languages/wptelegram-js-translations.php:591
+#: languages/wptelegram-js-translations.php:594
 msgid "Other settings"
 msgstr ""
 
@@ -95,37 +95,37 @@ msgid "Proxy Method"
 msgstr ""
 
 #: js/settings/services/fields.ts:27
-#: languages/wptelegram-js-translations.php:594
+#: languages/wptelegram-js-translations.php:597
 msgid "Send when"
 msgstr ""
 
 #: js/settings/services/fields.ts:28
-#: languages/wptelegram-js-translations.php:597
+#: languages/wptelegram-js-translations.php:600
 msgid "If Email goes to"
 msgstr ""
 
 #. %s: field label
 #. translators: %s: field label
 #: js/settings/services/fields.ts:171
-#: languages/wptelegram-js-translations.php:576
+#: languages/wptelegram-js-translations.php:579
 #, php-format
 msgid "At least one %s is required."
 msgstr ""
 
 #: js/settings/services/fields.ts:128
-#: languages/wptelegram-js-translations.php:572
+#: languages/wptelegram-js-translations.php:575
 msgid "channel"
 msgstr ""
 
 #: js/settings/ui/TabbedSections.tsx:20
-#: languages/wptelegram-js-translations.php:609
+#: languages/wptelegram-js-translations.php:612
 msgid "Basics"
 msgstr ""
 
 #: js/p2tg-block-editor/OverrideSettings.tsx:69
 #: js/settings/ui/TabbedSections.tsx:26
 #: js/settings/ui/advanced/tab.tsx:30
-#: languages/wptelegram-js-translations.php:563
+#: languages/wptelegram-js-translations.php:566
 #: modules/p2tg/Admin.php:418
 msgid "Post to Telegram"
 msgstr ""
@@ -143,17 +143,17 @@ msgid "Proxy"
 msgstr ""
 
 #: js/settings/ui/TabbedSections.tsx:51
-#: languages/wptelegram-js-translations.php:624
+#: languages/wptelegram-js-translations.php:627
 msgid "Advanced settings"
 msgstr ""
 
 #: js/settings/ui/advanced/tab.tsx:24
-#: languages/wptelegram-js-translations.php:630
+#: languages/wptelegram-js-translations.php:633
 msgid "Bot API"
 msgstr ""
 
 #: js/settings/ui/basics/tab.tsx:29
-#: languages/wptelegram-js-translations.php:660
+#: languages/wptelegram-js-translations.php:663
 #, php-format
 msgid "Use %s above to set automatically."
 msgstr ""
@@ -167,7 +167,7 @@ msgstr ""
 #. 1 command name, 2 bot name
 #. translators: 1 command name, 2 bot name
 #: js/settings/ui/basics/instructions.tsx:18
-#: languages/wptelegram-js-translations.php:634
+#: languages/wptelegram-js-translations.php:637
 #, php-format
 msgid "Create a Bot by sending %1$s command to %2$s."
 msgstr ""
@@ -175,41 +175,41 @@ msgstr ""
 #. %s bot name
 #. translators: %s bot name
 #: js/settings/ui/basics/instructions.tsx:35
-#: languages/wptelegram-js-translations.php:638
+#: languages/wptelegram-js-translations.php:641
 #, php-format
 msgid "After completing the steps %s will provide you the Bot Token."
 msgstr ""
 
 #: js/settings/ui/basics/instructions.tsx:43
-#: languages/wptelegram-js-translations.php:641
+#: languages/wptelegram-js-translations.php:644
 msgid "Copy the token and paste into the Bot Token field below."
 msgstr ""
 
 #. %s application name
 #. translators: %s application name
 #: js/settings/ui/basics/instructions.tsx:47
-#: languages/wptelegram-js-translations.php:645
+#: languages/wptelegram-js-translations.php:648
 #, php-format
 msgid "For ease, use %s"
 msgstr ""
 
 #: js/settings/ui/basics/instructions.tsx:53
-#: languages/wptelegram-js-translations.php:648
+#: languages/wptelegram-js-translations.php:651
 msgid "Telegram Desktop"
 msgstr ""
 
 #: js/settings/ui/basics/instructions.tsx:59
-#: languages/wptelegram-js-translations.php:651
+#: languages/wptelegram-js-translations.php:654
 msgid "Test your bot token below."
 msgstr ""
 
 #: js/settings/ui/basics/instructions.tsx:60
-#: languages/wptelegram-js-translations.php:654
+#: languages/wptelegram-js-translations.php:657
 msgid "Activate the modules you want to use."
 msgstr ""
 
 #: js/settings/ui/basics/instructions.tsx:61
-#: languages/wptelegram-js-translations.php:657
+#: languages/wptelegram-js-translations.php:660
 msgid "Configure the activated modules."
 msgstr ""
 
@@ -237,130 +237,130 @@ msgid "Introduction"
 msgstr ""
 
 #: js/settings/ui/TabbedSections.tsx:36
-#: languages/wptelegram-js-translations.php:618
+#: languages/wptelegram-js-translations.php:621
 msgid "The module will watch the Email Notifications sent from this site and deliver them to you on Telegram."
 msgstr ""
 
 #: js/settings/ui/notify/tab.tsx:33
-#: languages/wptelegram-js-translations.php:663
+#: languages/wptelegram-js-translations.php:666
 msgid "Notification Settings"
 msgstr "Rregullime Njoftimesh"
 
 #. %s code
 #. translators: %s code
 #: js/settings/ui/notify/watch-emails.tsx:28
-#: languages/wptelegram-js-translations.php:667
+#: languages/wptelegram-js-translations.php:670
 #, php-format
 msgid "If you want to receive notification for every email, then write %s."
 msgstr "Nëse doni të merrni njoftim për çdo email të dërguar, shkruani %s."
 
 #: js/settings/ui/notify/watch-emails.tsx:47
-#: languages/wptelegram-js-translations.php:670
+#: languages/wptelegram-js-translations.php:673
 msgid "Telegram User or Group Chat ID."
 msgstr ""
 
 #: js/settings/ui/p2tg/destination.tsx:13
-#: languages/wptelegram-js-translations.php:676
+#: languages/wptelegram-js-translations.php:679
 msgid "Destination"
 msgstr ""
 
 #: js/settings/ui/p2tg/message-keyboard.tsx:21
-#: languages/wptelegram-js-translations.php:682
+#: languages/wptelegram-js-translations.php:685
 msgid "Inline Keyboard"
 msgstr ""
 
 #: js/settings/ui/p2tg/message-keyboard.tsx:29
-#: languages/wptelegram-js-translations.php:685
+#: languages/wptelegram-js-translations.php:688
 msgid "Add an inline clickable button for the post URL just below the message."
 msgstr "Shtoni një buton brendazi, të klikueshëm, për URL-në e postimit, mu nën mesazh."
 
 #. template tag/macro
 #. translators: template tag/macro
 #: js/settings/ui/p2tg/message-keyboard.tsx:80
-#: languages/wptelegram-js-translations.php:695
+#: languages/wptelegram-js-translations.php:698
 #, php-format
 msgid "You can specify any custom field like %s."
 msgstr ""
 
 #: js/settings/ui/p2tg/message-keyboard.tsx:73
-#: languages/wptelegram-js-translations.php:691
+#: languages/wptelegram-js-translations.php:694
 msgid "Source of the button URL."
 msgstr ""
 
 #: js/settings/ui/p2tg/message-settings.tsx:18
-#: languages/wptelegram-js-translations.php:698
+#: languages/wptelegram-js-translations.php:701
 msgid "Message Settings"
 msgstr "Rregullime Mesazhesh"
 
 #: js/settings/ui/p2tg/miscellaneous.tsx:15
-#: languages/wptelegram-js-translations.php:701
+#: languages/wptelegram-js-translations.php:704
 msgid "Miscellaneous"
 msgstr "Të ndryshme"
 
 #: js/settings/ui/TabbedSections.tsx:28
-#: languages/wptelegram-js-translations.php:615
+#: languages/wptelegram-js-translations.php:618
 msgid "With this module, you can configure how the posts are sent to Telegram."
 msgstr ""
 
 #: js/settings/ui/p2tg/rules.tsx:15
-#: languages/wptelegram-js-translations.php:704
+#: languages/wptelegram-js-translations.php:707
 msgid "A new post is published"
 msgstr ""
 
 #: js/settings/ui/p2tg/rules.tsx:19
-#: languages/wptelegram-js-translations.php:707
+#: languages/wptelegram-js-translations.php:710
 msgid "An existing post is updated"
 msgstr ""
 
 #: js/settings/ui/p2tg/rules.tsx:30
-#: languages/wptelegram-js-translations.php:710
+#: languages/wptelegram-js-translations.php:713
 msgid "Rules"
 msgstr ""
 
 #: js/settings/ui/p2tg/rules.tsx:36
-#: languages/wptelegram-js-translations.php:713
+#: languages/wptelegram-js-translations.php:716
 msgid "When the post should be sent to Telegram."
 msgstr ""
 
 #: js/settings/ui/p2tg/rules.tsx:45
-#: languages/wptelegram-js-translations.php:716
+#: languages/wptelegram-js-translations.php:719
 msgid "Which post types should be sent."
 msgstr ""
 
 #: js/settings/ui/shared/if-bot-token.tsx:14
-#: languages/wptelegram-js-translations.php:719
+#: languages/wptelegram-js-translations.php:722
 msgid "You must add a bot token."
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:38
-#: languages/wptelegram-js-translations.php:732
+#: languages/wptelegram-js-translations.php:735
 msgid "Upgrade to Pro"
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:48
-#: languages/wptelegram-js-translations.php:735
+#: languages/wptelegram-js-translations.php:738
 msgid "Want an absolute integration with Telegram?"
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:52
-#: languages/wptelegram-js-translations.php:738
+#: languages/wptelegram-js-translations.php:741
 msgid "Want to add more bots?"
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:56
-#: languages/wptelegram-js-translations.php:741
+#: languages/wptelegram-js-translations.php:744
 msgid "Need more features?"
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:60
-#: languages/wptelegram-js-translations.php:744
+#: languages/wptelegram-js-translations.php:747
 msgid "Want to use different channels for different categories?"
 msgstr ""
 
 #. %s: plugin name
 #. translators: %s: plugin name
 #: js/settings/ui/shared/pro-upsell.tsx:66
-#: languages/wptelegram-js-translations.php:748
+#: languages/wptelegram-js-translations.php:751
 #, php-format
 msgid "%s supports multiple instances of Post to Telgram with different rules."
 msgstr ""
@@ -368,66 +368,66 @@ msgstr ""
 #. %s: plugin name
 #. translators: %s: plugin name
 #: js/settings/ui/shared/pro-upsell.tsx:76
-#: languages/wptelegram-js-translations.php:752
+#: languages/wptelegram-js-translations.php:755
 #, php-format
 msgid "%s supports ALL WooCommerce and ACF text fields."
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:82
-#: languages/wptelegram-js-translations.php:755
+#: languages/wptelegram-js-translations.php:758
 msgid "Want to add more buttons?"
 msgstr ""
 
 #. %s: plugin name
 #. translators: %s: plugin name
 #: js/settings/ui/shared/pro-upsell.tsx:88
-#: languages/wptelegram-js-translations.php:759
+#: languages/wptelegram-js-translations.php:762
 #, php-format
 msgid "%s supports delay per channel."
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:94
-#: languages/wptelegram-js-translations.php:762
+#: languages/wptelegram-js-translations.php:765
 msgid "Want to add more emails?"
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:101
-#: languages/wptelegram-js-translations.php:726
+#: languages/wptelegram-js-translations.php:729
 msgid "WP Telegram Pro"
 msgstr ""
 
 #. %s: plugin name
 #. translators: %s: plugin name
 #: js/settings/ui/shared/pro-upsell.tsx:100
-#: languages/wptelegram-js-translations.php:723
+#: languages/wptelegram-js-translations.php:726
 #, php-format
 msgid "%s supports Cloudflare proxy for featured image upload!"
 msgstr ""
 
 #: js/settings/ui/shared/pro-upsell.tsx:108
-#: languages/wptelegram-js-translations.php:729
+#: languages/wptelegram-js-translations.php:732
 msgid "Upgrade NOW"
 msgstr ""
 
 #: js/p2tg-block-editor/Channels.tsx:37
-#: languages/wptelegram-js-translations.php:546
+#: languages/wptelegram-js-translations.php:549
 #: modules/p2tg/Admin.php:440
 msgid "Send to"
 msgstr "Dërgoje te"
 
 #: js/p2tg-block-editor/Files.tsx:11
-#: languages/wptelegram-js-translations.php:552
+#: languages/wptelegram-js-translations.php:555
 msgid "Add or Upload Files"
 msgstr ""
 
 #: js/p2tg-block-editor/Files.tsx:57
-#: languages/wptelegram-js-translations.php:555
+#: languages/wptelegram-js-translations.php:558
 #: modules/p2tg/Admin.php:463
 msgid "Files to be sent after the message."
 msgstr ""
 
 #: js/p2tg-block-editor/Files.tsx:67
-#: languages/wptelegram-js-translations.php:558
+#: languages/wptelegram-js-translations.php:561
 #: modules/p2tg/Admin.php:462
 msgid "Files"
 msgstr ""
@@ -454,7 +454,7 @@ msgid "Message Template"
 msgstr "Gjedhe Mesazhesh"
 
 #: js/p2tg-block-editor/OverrideSettings.tsx:78
-#: languages/wptelegram-js-translations.php:566
+#: languages/wptelegram-js-translations.php:569
 #: modules/p2tg/Admin.php:430
 msgid "Override settings"
 msgstr ""
@@ -474,7 +474,7 @@ msgid "Delay in Posting"
 msgstr ""
 
 #: js/p2tg-block-editor/SendToTelegram.tsx:36
-#: languages/wptelegram-js-translations.php:569
+#: languages/wptelegram-js-translations.php:572
 #: modules/p2tg/Admin.php:376
 #: modules/p2tg/Admin.php:694
 msgid "Send to Telegram"
@@ -486,7 +486,7 @@ msgid "View log"
 msgstr ""
 
 #: js/settings/ui/TabbedSections.tsx:53
-#: languages/wptelegram-js-translations.php:627
+#: languages/wptelegram-js-translations.php:630
 msgid "Settings in this section should not be changed unless recommended by WP Telegram Support."
 msgstr ""
 
@@ -737,7 +737,7 @@ msgid "Protects the contents of sent messages from forwarding and saving."
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/single-message.tsx:95
-#: languages/wptelegram-js-translations.php:494
+#: languages/wptelegram-js-translations.php:509
 msgid "Send both text and image in single message."
 msgstr ""
 
@@ -766,19 +766,19 @@ msgid "%s should not be enabled."
 msgstr "%s s’duhet të jetë me shenjë."
 
 #: ../../packages/js/shared-ui/wptelegram/template-info.tsx:63
-#: languages/wptelegram-js-translations.php:518
+#: languages/wptelegram-js-translations.php:521
 msgid "You can also use conditional logic in the template."
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/user-notifications.tsx:26
-#: languages/wptelegram-js-translations.php:521
+#: languages/wptelegram-js-translations.php:524
 msgid "Allow users receive their email notifications on Telegram."
 msgstr "Lejojuni përdoruesve të marrin njoftimet e tyre email në Telegram."
 
 #. 1 Plugin name
 #. translators: 1 Plugin name
 #: ../../packages/js/shared-ui/wptelegram/user-notifications.tsx:47
-#: languages/wptelegram-js-translations.php:525
+#: languages/wptelegram-js-translations.php:528
 #, php-format
 msgid "Use %s to let them connect their Telegram account."
 msgstr ""
@@ -786,13 +786,13 @@ msgstr ""
 #. 1 profile page
 #. translators: 1 profile page
 #: ../../packages/js/shared-ui/wptelegram/user-notifications.tsx:67
-#: languages/wptelegram-js-translations.php:529
+#: languages/wptelegram-js-translations.php:532
 #, php-format
 msgid "They can also enter their Telegram Chat ID manually on %s page."
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/user-notifications.tsx:75
-#: languages/wptelegram-js-translations.php:532
+#: languages/wptelegram-js-translations.php:535
 msgid "profile"
 msgstr ""
 
@@ -864,7 +864,7 @@ msgid "PHP Proxy"
 msgstr ""
 
 #: js/settings/ui/TabbedSections.tsx:44
-#: languages/wptelegram-js-translations.php:621
+#: languages/wptelegram-js-translations.php:624
 msgid "The module will help you bypass the ban on Telegram by making use of proxy."
 msgstr ""
 
@@ -1192,20 +1192,20 @@ msgstr ""
 
 #: ../../packages/js/utilities/fields.ts:35
 #: js/settings/services/fields.ts:148
-#: languages/wptelegram-js-translations.php:536
+#: languages/wptelegram-js-translations.php:539
 #, php-format
 msgid "Invalid %s"
 msgstr ""
 
 #: ../../packages/js/utilities/fields.ts:39
 #: js/settings/services/fields.ts:43
-#: languages/wptelegram-js-translations.php:540
+#: languages/wptelegram-js-translations.php:543
 #, php-format
 msgid "%s required."
 msgstr ""
 
 #: ../../packages/js/utilities/fields.ts:42
-#: languages/wptelegram-js-translations.php:543
+#: languages/wptelegram-js-translations.php:546
 msgid "Changes could not be saved."
 msgstr ""
 
@@ -1266,14 +1266,14 @@ msgid "Custom Taxonomy"
 msgstr ""
 
 #: js/p2tg-block-editor/Channels.tsx:55
-#: languages/wptelegram-js-translations.php:549
+#: languages/wptelegram-js-translations.php:552
 msgid "Select all"
 msgstr ""
 
 #. Description of the plugin
 #: js/settings/ui/Sidebar.tsx:21
 #: wptelegram.php
-#: languages/wptelegram-js-translations.php:600
+#: languages/wptelegram-js-translations.php:603
 msgid "Integrate your WordPress website perfectly with Telegram. Send posts automatically to Telegram when published or updated, whether to a Telegram Channel, Group or private chat, with full control. Get your email notifications on Telegram."
 msgstr ""
 
@@ -1384,37 +1384,37 @@ msgid "Add another rule"
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/template-info.tsx:59
-#: languages/wptelegram-js-translations.php:515
+#: languages/wptelegram-js-translations.php:518
 msgid "Click to copy"
 msgstr ""
 
 #: js/settings/services/fields.ts:172
-#: languages/wptelegram-js-translations.php:579
+#: languages/wptelegram-js-translations.php:582
 msgid "chat ID"
 msgstr ""
 
 #: js/settings/ui/Sidebar.tsx:24
-#: languages/wptelegram-js-translations.php:603
+#: languages/wptelegram-js-translations.php:606
 msgid "Join our public chat on Telegram"
 msgstr ""
 
 #: js/settings/ui/Sidebar.tsx:29
-#: languages/wptelegram-js-translations.php:606
+#: languages/wptelegram-js-translations.php:609
 msgid "Support"
 msgstr ""
 
 #: js/settings/ui/TabbedSections.tsx:22
-#: languages/wptelegram-js-translations.php:612
+#: languages/wptelegram-js-translations.php:615
 msgid "Set up your bot that you want to use."
 msgstr ""
 
 #: js/settings/ui/notify/watch-emails.tsx:48
-#: languages/wptelegram-js-translations.php:673
+#: languages/wptelegram-js-translations.php:676
 msgid "Telegram User or Group Chat ID"
 msgstr ""
 
 #: js/settings/ui/p2tg/destination.tsx:18
-#: languages/wptelegram-js-translations.php:679
+#: languages/wptelegram-js-translations.php:682
 msgid "Channel or group username."
 msgstr ""
 
@@ -1457,12 +1457,12 @@ msgid "You can also use %1$s to find all the meta keys for a post."
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/template-info.tsx:120
-#: languages/wptelegram-js-translations.php:509
+#: languages/wptelegram-js-translations.php:512
 msgid "Collapse"
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/template-info.tsx:120
-#: languages/wptelegram-js-translations.php:512
+#: languages/wptelegram-js-translations.php:515
 msgid "Expand"
 msgstr ""
 
@@ -1483,5 +1483,6 @@ msgid "Otherwise, you may install the %s plugin."
 msgstr ""
 
 #: ../../packages/js/shared-ui/wptelegram/single-message.tsx:37
+#: languages/wptelegram-js-translations.php:494
 msgid "Alert!"
 msgstr ""

@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.17
+
+### Patch Changes
+
+- [#337](https://github.com/wpsocio/wp-projects/pull/337) [`aee91f6`](https://github.com/wpsocio/wp-projects/commit/aee91f608750b58664310e28209d8ca5d9f93387) Thanks [@irshadahmad21](https://github.com/irshadahmad21)! - Improved handling of the post edit overrides for channels and files.
+
 ## 4.2.16
 
 ### Patch Changes
