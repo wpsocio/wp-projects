@@ -225,6 +225,18 @@ class PostSender extends BaseClass {
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
+		if ( $this->defaults_overridden() ) {
+			// Overrides can only narrow down the configured channels.
+			$this->form_data['channels'] = MainUtils::filter_allowed_channels(
+				$this->form_data['channels'] ?? [],
+				$this->module->options()->get( 'channels', [] )
+			);
+
+			if ( ! empty( $this->form_data['files'] ) ) {
+				$this->form_data['files'] = MainUtils::filter_readable_attachments( $this->form_data['files'] );
+			}
+		}
+
 		do_action( 'wptelegram_p2tg_set_form_data', $this->form_data, $this->post );
 	}
 
