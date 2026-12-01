@@ -223,6 +223,26 @@ Argument | Type | Description
 
 Source: [src/includes/AssetManager.php](../src/includes/AssetManager.php), [line 410](../src/includes/AssetManager.php#L410-L416)
 
+### `widget_title`
+
+*Filters the widget title.*
+
+**Arguments**
+
+Argument | Type | Description
+-------- | ---- | -----------
+`$title` | `string` | The widget title. Default 'Pages'.
+`$instance` | `array` | Array of settings for the current widget.
+`$this->id_base` |  | 
+
+**Changelog**
+
+Version | Description
+------- | -----------
+`1.0.0` | 
+
+Source: [src/shared/widgets/Primary.php](../src/shared/widgets/Primary.php), [line 46](../src/shared/widgets/Primary.php#L46-L55)
+
 ### `wptelegram_login_redirect_to`
 
 *Filters the redirect URL for the login button*
@@ -336,26 +356,6 @@ Argument | Type | Description
 `$id_or_email` | `mixed` | user id or email.
 
 Source: [src/shared/Shared.php](../src/shared/Shared.php), [line 360](../src/shared/Shared.php#L360-L367)
-
-### `widget_title`
-
-*Filters the widget title.*
-
-**Arguments**
-
-Argument | Type | Description
--------- | ---- | -----------
-`$title` | `string` | The widget title. Default 'Pages'.
-`$instance` | `array` | Array of settings for the current widget.
-`$this->id_base` |  | 
-
-**Changelog**
-
-Version | Description
-------- | -----------
-`1.0.0` | 
-
-Source: [src/shared/widgets/Primary.php](../src/shared/widgets/Primary.php), [line 46](../src/shared/widgets/Primary.php#L46-L55)
 
 ### `wptelegram_login_validation_query_params`
 

@@ -5,7 +5,7 @@ Tags: telegram, notifications, posts, channel, group
 Requires at least: 6.8
 Requires PHP: 8.0
 Tested up to: 7.1.5
-Stable tag: 4.2.16
+Stable tag: 4.2.17
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -204,7 +204,7 @@ Automatic updates should work smoothly, but we still recommend you back up your 
 
 == Changelog ==
 
-= 4.2.16 =
-- Fix other conflicting plugins breaking the settings page UI.
+= 4.2.17 =
+- Improved handling of the post edit overrides for channels and files.
 
 [See full changelog](https://github.com/wpsocio/wptelegram/blob/main/CHANGELOG.md)
