@@ -41,6 +41,8 @@ class PostSenderTest extends WP_UnitTestCase {
 		unset( $_POST['_wptg_p2tg_from_web'] );
 		unset( $_POST['_wptg_p2tg_send2tg'] );
 		unset( $_POST['_wptg_p2tg_override_switch'] );
+		unset( $_POST['_wptg_p2tg_channels'] );
+		unset( $_POST['_wptg_p2tg_files'] );
 		unset( $_POST['nonce__wptelegram'] );
 		unset( $_SERVER['REQUEST_METHOD'] );
 
@@ -884,7 +886,12 @@ class PostSenderTest extends WP_UnitTestCase {
 	}
 
 	public function test_saves_options_to_meta_for_future_post(): void {
-		PostSenderHelper::setup_options( [ 'post_edit_switch' => true ] );
+		PostSenderHelper::setup_options(
+			[
+				'post_edit_switch' => true,
+				'channels'         => [ '@test_channel', '@override_channel' ],
+			]
+		);
 		PostSenderHelper::setup_editor_user();
 		$post = $this->create_post(
 			[
@@ -917,6 +924,96 @@ class PostSenderTest extends WP_UnitTestCase {
 
 		// send2tg meta should also be saved.
 		$this->assertSame( 'yes', get_post_meta( $post->ID, '_wptg_p2tg_send2tg', true ) );
+	}
+
+	public function test_override_ignores_unconfigured_channels(): void {
+		PostSenderHelper::setup_options(
+			[
+				'post_edit_switch' => true,
+				'channels'         => [ '@configured_channel' ],
+			]
+		);
+		PostSenderHelper::setup_editor_user();
+		$post = $this->create_post();
+
+		// phpcs:disable Generic.Formatting.MultipleStatementAlignment
+		$_POST['nonce__wptelegram'] = wp_create_nonce( 'nonce__wptelegram' );
+		$_POST['_wptg_p2tg_send2tg'] = 'yes';
+		$_POST['_wptg_p2tg_from_web'] = '1';
+		$_POST['_wptg_p2tg_override_switch'] = 'on';
+		$_POST['_wptg_p2tg_channels'] = [ '@configured_channel', '@unknown_channel' ];
+		// phpcs:enable Generic.Formatting.MultipleStatementAlignment
+
+		$this->get_sender()->send_post( $post, 'wp_insert_post' );
+
+		$chat_ids = [];
+		foreach ( PostSenderHelper::get_intercepted_requests() as $req ) {
+			$body = PostSenderHelper::get_request_body( $req );
+			if ( isset( $body['chat_id'] ) ) {
+				$chat_ids[] = $body['chat_id'];
+			}
+		}
+
+		$this->assertContains( '@configured_channel', $chat_ids );
+		$this->assertNotContains( '@unknown_channel', $chat_ids, 'Channels not in the settings should be ignored' );
+	}
+
+	public function test_override_ignores_unreadable_files(): void {
+		PostSenderHelper::setup_options( [ 'post_edit_switch' => true ] );
+
+		$admin_id     = self::factory()->user->create( [ 'role' => 'administrator' ] );
+		$private_post = self::factory()->post->create(
+			[
+				'post_author' => $admin_id,
+				'post_status' => 'private',
+			]
+		);
+		$private_file = self::factory()->attachment->create_object(
+			[
+				'file'           => 'private.jpg',
+				'post_parent'    => $private_post,
+				'post_author'    => $admin_id,
+				'post_mime_type' => 'image/jpeg',
+			]
+		);
+
+		$author_id = self::factory()->user->create( [ 'role' => 'author' ] );
+		wp_set_current_user( $author_id );
+
+		$post     = $this->create_post( [ 'post_author' => $author_id ] );
+		$own_file = self::factory()->attachment->create_object(
+			[
+				'file'           => 'own.jpg',
+				'post_parent'    => $post->ID,
+				'post_author'    => $author_id,
+				'post_mime_type' => 'image/jpeg',
+			]
+		);
+
+		// phpcs:disable Generic.Formatting.MultipleStatementAlignment
+		$_POST['nonce__wptelegram'] = wp_create_nonce( 'nonce__wptelegram' );
+		$_POST['_wptg_p2tg_send2tg'] = 'yes';
+		$_POST['_wptg_p2tg_from_web'] = '1';
+		$_POST['_wptg_p2tg_override_switch'] = 'on';
+		$_POST['_wptg_p2tg_channels'] = [ '@test_channel' ];
+		$_POST['_wptg_p2tg_files'] = [
+			$private_file => 'private.jpg',
+			$own_file     => 'own.jpg',
+			$post->ID     => 'not-an-attachment',
+		];
+		// phpcs:enable Generic.Formatting.MultipleStatementAlignment
+
+		$form_data = [];
+		add_action(
+			'wptelegram_p2tg_set_form_data',
+			function ( $data ) use ( &$form_data ) {
+				$form_data = $data;
+			}
+		);
+
+		$this->get_sender()->send_post( $post, 'wp_insert_post' );
+
+		$this->assertSame( [ $own_file ], array_keys( $form_data['files'] ) );
 	}
 
 	// ──────────────────────────────────────────────────

@@ -450,6 +450,37 @@ class Utils extends \WPSocio\WPUtils\Helpers {
 	}
 
 	/**
+	 * Keep only the channels that are in the allowed list.
+	 *
+	 * @param array $channels The channels to filter.
+	 * @param array $allowed  The allowed channels.
+	 *
+	 * @return array
+	 */
+	public static function filter_allowed_channels( $channels, $allowed ) {
+		return array_values( array_intersect( (array) $channels, (array) $allowed ) );
+	}
+
+	/**
+	 * Keep only the attachments (keyed by ID) that the current user can read.
+	 *
+	 * @param array $files The files keyed by attachment ID.
+	 *
+	 * @return array
+	 */
+	public static function filter_readable_attachments( $files ) {
+		return array_filter(
+			(array) $files,
+			function ( $id ) {
+				$id = absint( $id );
+
+				return $id && 'attachment' === get_post_type( $id ) && current_user_can( 'read_post', $id );
+			},
+			ARRAY_FILTER_USE_KEY
+		);
+	}
+
+	/**
 	 * Get the attachment by the given limits.
 	 *
 	 * @param int    $id The attachment ID.

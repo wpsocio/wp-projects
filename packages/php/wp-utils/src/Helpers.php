@@ -300,7 +300,9 @@ class Helpers {
 	 * @return string|false The attachment path or URL.
 	 */
 	public static function get_attachment_by_limits( $id, $limits, $return = 'url' ) {
-		if ( ! get_post( $id ) ) {
+		$id = absint( $id );
+
+		if ( ! $id || 'attachment' !== get_post_type( $id ) ) {
 			return false;
 		}
 
