@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.18
+
+### Patch Changes
+
+- [#339](https://github.com/wpsocio/wp-projects/pull/339) [`48eb612`](https://github.com/wpsocio/wp-projects/commit/48eb6123235e774cc5aab7bd347bee58dfbf87a5) Thanks [@irshadahmad21](https://github.com/irshadahmad21)! - Improved the account connection flow by adding a confirmation step for logged in users.
+
 ## 1.11.17
 
 ### Patch Changes

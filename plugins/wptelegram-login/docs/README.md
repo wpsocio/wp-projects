@@ -29,7 +29,7 @@ Source: [src/includes/Upgrade.php](../src/includes/Upgrade.php), [line 85](../sr
 *Fires before the login process starts.*
 
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 43](../src/shared/LoginHandler.php#L43-L46)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 50](../src/shared/LoginHandler.php#L50-L53)
 
 ### `wptelegram_login_pre_save_user_data`
 
@@ -41,7 +41,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$auth_data` | `array` | The authenticated user data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 68](../src/shared/LoginHandler.php#L68-L73)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 77](../src/shared/LoginHandler.php#L77-L82)
 
 ### `wptelegram_login_after_save_user_data`
 
@@ -54,7 +54,7 @@ Argument | Type | Description
 `$wp_user_id` | `int` | The WordPress user ID.
 `$auth_data` | `array` | The authenticated user data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 77](../src/shared/LoginHandler.php#L77-L83)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 86](../src/shared/LoginHandler.php#L86-L92)
 
 ### `wptelegram_login_before_user_login`
 
@@ -66,7 +66,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$wp_user_id` | `int` | The WordPress user ID.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 96](../src/shared/LoginHandler.php#L96-L101)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 105](../src/shared/LoginHandler.php#L105-L110)
 
 ### `wptelegram_login_after_user_login`
 
@@ -80,7 +80,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$wp_user_id` | `int` | The WordPress user ID.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 108](../src/shared/LoginHandler.php#L108-L115)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 117](../src/shared/LoginHandler.php#L117-L124)
 
 ### `wptelegram_login`
 
@@ -99,7 +99,7 @@ Version | Description
 ------- | -----------
 `1.3.4` | 
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 130](../src/shared/LoginHandler.php#L130-L138)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 139](../src/shared/LoginHandler.php#L139-L147)
 
 ### `wptelegram_login_before_redirect`
 
@@ -113,7 +113,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$user` | `\WP_User` | The logged in user.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 147](../src/shared/LoginHandler.php#L147-L154)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 156](../src/shared/LoginHandler.php#L156-L163)
 
 ### `wptelegram_login_pre_insert_user`
 
@@ -126,7 +126,7 @@ Argument | Type | Description
 `$userdata` | `array` | The user data inserted into the database.
 `$auth_data` | `array` | The user data from Telegram.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 586](../src/shared/LoginHandler.php#L586-L592)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 766](../src/shared/LoginHandler.php#L766-L772)
 
 ### `wptelegram_login_after_insert_user`
 
@@ -140,7 +140,7 @@ Argument | Type | Description
 `$userdata` | `array` | The user data inserted into the database.
 `$auth_data` | `array` | The user data from Telegram.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 600](../src/shared/LoginHandler.php#L600-L607)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 780](../src/shared/LoginHandler.php#L780-L787)
 
 ### `wptelegram_login_after_update_user`
 
@@ -153,7 +153,7 @@ Argument | Type | Description
 `$wp_user_id` | `int` | The WordPress user ID.
 `$userdata` | `array` | The user data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 638](../src/shared/LoginHandler.php#L638-L644)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 818](../src/shared/LoginHandler.php#L818-L824)
 
 ### `wptelegram_login_after_update_user_meta`
 
@@ -165,36 +165,9 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$wp_user_id` | `int` | The WordPress user ID.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 663](../src/shared/LoginHandler.php#L663-L668)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 843](../src/shared/LoginHandler.php#L843-L848)
 
 ## Filters
-
-### `wptelegram_login_get_user_by_telegram_id`
-
-*Filter the user found by its Telegram ID.*
-
-**Arguments**
-
-Argument | Type | Description
--------- | ---- | -----------
-`$user` | `\WPTelegram\Login\includes\WP_User\|false` | The user object or false.
-`$tg_user_id` | `int\|string` | Telegram User ID.
-
-Source: [src/includes/Utils.php](../src/includes/Utils.php), [line 111](../src/includes/Utils.php#L111-L117)
-
-### `wptelegram_login_intercept_request_on`
-
-*Filter the hook and priority to use for intercepting the login request.*
-
-- [Examples](./examples/intercept_request_on.md)
-
-**Arguments**
-
-Argument | Type | Description
--------- | ---- | -----------
-`$hook_and_priority` | `array` | A tuple containing the hook name and priority.
-
-Source: [src/includes/Utils.php](../src/includes/Utils.php), [line 131](../src/includes/Utils.php#L131-L138)
 
 ### `wptelegram_login_web_app_login_data`
 
@@ -223,25 +196,32 @@ Argument | Type | Description
 
 Source: [src/includes/AssetManager.php](../src/includes/AssetManager.php), [line 410](../src/includes/AssetManager.php#L410-L416)
 
-### `widget_title`
+### `wptelegram_login_get_user_by_telegram_id`
 
-*Filters the widget title.*
+*Filter the user found by its Telegram ID.*
 
 **Arguments**
 
 Argument | Type | Description
 -------- | ---- | -----------
-`$title` | `string` | The widget title. Default 'Pages'.
-`$instance` | `array` | Array of settings for the current widget.
-`$this->id_base` |  | 
+`$user` | `\WPTelegram\Login\includes\WP_User\|false` | The user object or false.
+`$tg_user_id` | `int\|string` | Telegram User ID.
 
-**Changelog**
+Source: [src/includes/Utils.php](../src/includes/Utils.php), [line 111](../src/includes/Utils.php#L111-L117)
 
-Version | Description
-------- | -----------
-`1.0.0` | 
+### `wptelegram_login_intercept_request_on`
 
-Source: [src/shared/widgets/Primary.php](../src/shared/widgets/Primary.php), [line 46](../src/shared/widgets/Primary.php#L46-L55)
+*Filter the hook and priority to use for intercepting the login request.*
+
+- [Examples](./examples/intercept_request_on.md)
+
+**Arguments**
+
+Argument | Type | Description
+-------- | ---- | -----------
+`$hook_and_priority` | `array` | A tuple containing the hook name and priority.
+
+Source: [src/includes/Utils.php](../src/includes/Utils.php), [line 131](../src/includes/Utils.php#L131-L138)
 
 ### `wptelegram_login_redirect_to`
 
@@ -368,7 +348,7 @@ Argument | Type | Description
 `$validation_query_params` | `array` | The validation query parameters.
 `$input` | `array` | The input data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 218](../src/shared/LoginHandler.php#L218-L224)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 227](../src/shared/LoginHandler.php#L227-L233)
 
 ### `wptelegram_login_clean_input`
 
@@ -381,7 +361,7 @@ Argument | Type | Description
 `$clean_input` | `array` | The cleaned input.
 `$input` | `array` | The input data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 228](../src/shared/LoginHandler.php#L228-L234)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 237](../src/shared/LoginHandler.php#L237-L243)
 
 ### `wptelegram_login_valid_auth_data`
 
@@ -394,7 +374,7 @@ Argument | Type | Description
 `$auth_data` | `array` | The valid auth data.
 `$input_data` | `array` | The input data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 282](../src/shared/LoginHandler.php#L282-L288)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 291](../src/shared/LoginHandler.php#L291-L297)
 
 ### `wptelegram_login_hash_auth_data`
 
@@ -408,7 +388,7 @@ Argument | Type | Description
 `$auth_data` | `array` | The auth data received.
 `$secret_key` | `string` | The secret key.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 316](../src/shared/LoginHandler.php#L316-L323)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 325](../src/shared/LoginHandler.php#L325-L332)
 
 ### `wptelegram_login_get_secret_key`
 
@@ -422,7 +402,7 @@ Argument | Type | Description
 `$data_source` | `string` | The data source.
 `$bot_token` | `string` | The bot token.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 362](../src/shared/LoginHandler.php#L362-L369)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 371](../src/shared/LoginHandler.php#L371-L378)
 
 ### `wptelegram_login_random_email_host`
 
@@ -435,7 +415,7 @@ Argument | Type | Description
 `$host` | `string` | The host for the random email.
 `$user` | `\WP_User` | The current user.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 383](../src/shared/LoginHandler.php#L383-L389)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 392](../src/shared/LoginHandler.php#L392-L398)
 
 ### `wptelegram_login_random_email_user`
 
@@ -448,7 +428,7 @@ Argument | Type | Description
 `$random_user` | `string` | The username for the random email.
 `$user` | `\WP_User` | The current user.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 392](../src/shared/LoginHandler.php#L392-L398)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 401](../src/shared/LoginHandler.php#L401-L407)
 
 ### `wptelegram_login_random_email`
 
@@ -463,7 +443,7 @@ Argument | Type | Description
 `$random_user` | `string` | The username for the random email.
 `$host` | `string` | The host for the random email.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 402](../src/shared/LoginHandler.php#L402-L410)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 411](../src/shared/LoginHandler.php#L411-L419)
 
 ### `wptelegram_login_disable_signup`
 
@@ -478,7 +458,7 @@ Argument | Type | Description
 `$disable_signup` | `bool` | Whether to disable sign up via Telegram.
 `$auth_data` | `array` | The user data from Telegram.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 487](../src/shared/LoginHandler.php#L487-L495)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 496](../src/shared/LoginHandler.php#L496-L504)
 
 ### `wptelegram_login_always_update_user_data`
 
@@ -496,7 +476,7 @@ Argument | Type | Description
 `$auth_data` | `array` | The user data from Telegram.
 `$existing_user_id` | `int\|null` | Existing WP User ID.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 505](../src/shared/LoginHandler.php#L505-L516)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 543](../src/shared/LoginHandler.php#L543-L554)
 
 ### `wptelegram_login_save_user_data`
 
@@ -509,7 +489,7 @@ Argument | Type | Description
 `$auth_data` | `array` | The user data from Telegram.
 `$wp_user_id` | `int\|null` | Existing WP User ID.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 539](../src/shared/LoginHandler.php#L539-L545)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 719](../src/shared/LoginHandler.php#L719-L725)
 
 ### `wptelegram_login_unique_username`
 
@@ -521,7 +501,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$unique_username` | `string` | The unique username.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 564](../src/shared/LoginHandler.php#L564-L569)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 744](../src/shared/LoginHandler.php#L744-L749)
 
 ### `wptelegram_login_insert_user_data`
 
@@ -534,7 +514,7 @@ Argument | Type | Description
 `$userdata` | `array` | The user data to insert into the database.
 `$auth_data` | `array` | The user data from Telegram.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 578](../src/shared/LoginHandler.php#L578-L584)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 758](../src/shared/LoginHandler.php#L758-L764)
 
 ### `wptelegram_login_update_user_data`
 
@@ -548,7 +528,7 @@ Argument | Type | Description
 -------- | ---- | -----------
 `$userdata` | `array` | The user data.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 618](../src/shared/LoginHandler.php#L618-L625)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 798](../src/shared/LoginHandler.php#L798-L805)
 
 ### `wptelegram_login_user_redirect_to`
 
@@ -561,7 +541,27 @@ Argument | Type | Description
 `$redirect_to` | `string` | The redirect URL.
 `$user` | `\WP_User` | The logged in user.
 
-Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 711](../src/shared/LoginHandler.php#L711-L717)
+Source: [src/shared/LoginHandler.php](../src/shared/LoginHandler.php), [line 891](../src/shared/LoginHandler.php#L891-L897)
+
+### `widget_title`
+
+*Filters the widget title.*
+
+**Arguments**
+
+Argument | Type | Description
+-------- | ---- | -----------
+`$title` | `string` | The widget title. Default 'Pages'.
+`$instance` | `array` | Array of settings for the current widget.
+`$this->id_base` |  | 
+
+**Changelog**
+
+Version | Description
+------- | -----------
+`1.0.0` | 
+
+Source: [src/shared/widgets/Primary.php](../src/shared/widgets/Primary.php), [line 46](../src/shared/widgets/Primary.php#L46-L55)
 
 
 <p align="center"><a href="https://github.com/pronamic/wp-documentor"><img src="https://cdn.jsdelivr.net/gh/pronamic/wp-documentor@main/logos/pronamic-wp-documentor.svgo-min.svg" alt="Pronamic WordPress Documentor" width="32" height="32"></a><br><em>Generated by <a href="https://github.com/pronamic/wp-documentor">Pronamic WordPress Documentor</a> <code>1.2.0</code></em><p>
