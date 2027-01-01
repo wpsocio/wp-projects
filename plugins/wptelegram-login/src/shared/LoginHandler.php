@@ -28,6 +28,13 @@ use Exception;
 class LoginHandler extends BaseClass {
 
 	/**
+	 * The name of the nonce field used to confirm linking a Telegram account.
+	 *
+	 * @since x.y.z
+	 */
+	const LINK_NONCE_NAME = '_wptelegram_login_link_nonce';
+
+	/**
 	 * Handle Telegram login on init
 	 *
 	 * @since    1.0.0
@@ -52,6 +59,8 @@ class LoginHandler extends BaseClass {
 
 		try {
 			$auth_data = $this->validate_auth_data( $input );
+
+			$this->maybe_confirm_linking( $auth_data );
 
 			// Add a lock using transients to prevent multiple concurrent requests.
 			$transient_key = 'wptelegram_login_' . $auth_data['id'];
@@ -501,6 +510,35 @@ class LoginHandler extends BaseClass {
 			}
 		}
 
+		$always_update_user_data = $this->always_update_user_data( $auth_data, $existing_user_id );
+
+		if ( $existing_user_id && ! $always_update_user_data ) {
+			return $existing_user_id;
+		}
+
+		// Ensure that a new account is never connected without confirmation, e.g. if a hook changes the above value.
+		if ( $cur_user->exists() && ! $this->is_linking_allowed( $auth_data, $cur_user ) ) {
+			// Release the lock to avoid delaying the confirmation request.
+			delete_transient( 'wptelegram_login_' . $auth_data['id'] );
+
+			$this->render_link_confirmation( $auth_data, $cur_user );
+		}
+
+		return $this->save_user_data( $auth_data, $existing_user_id );
+	}
+
+	/**
+	 * Whether to always update the existing user data.
+	 *
+	 * @since x.y.z
+	 *
+	 * @param array    $auth_data        The user data received from Telegram.
+	 * @param int|NULL $existing_user_id Existing WP User ID.
+	 *
+	 * @return bool
+	 */
+	private function always_update_user_data( $auth_data, $existing_user_id ) {
+
 		$always_update = true;
 		/**
 		 * Whether to always update the existing user data.
@@ -513,13 +551,155 @@ class LoginHandler extends BaseClass {
 		 * @param array    $auth_data        The user data from Telegram.
 		 * @param int|NULL $existing_user_id Existing WP User ID.
 		 */
-		$always_update_user_data = apply_filters( 'wptelegram_login_always_update_user_data', $always_update, $auth_data, $existing_user_id );
+		return (bool) apply_filters( 'wptelegram_login_always_update_user_data', $always_update, $auth_data, $existing_user_id );
+	}
 
-		if ( $existing_user_id && ! $always_update_user_data ) {
-			return $existing_user_id;
+	/**
+	 * Ask for confirmation if the request is going to connect a new Telegram account to the logged in user.
+	 *
+	 * @since x.y.z
+	 *
+	 * @param array $auth_data The user data received from Telegram.
+	 * @throws Exception The exception.
+	 */
+	private function maybe_confirm_linking( $auth_data ) {
+
+		$user = wp_get_current_user();
+
+		if ( ! $user->exists() ) {
+			// Do not fall back to login or sign up if the session ended before the confirmation.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only used to stop the request.
+			if ( isset( $_POST[ self::LINK_NONCE_NAME ] ) ) {
+				throw new Exception( esc_html__( 'Your session has expired. Please log in and try connecting your Telegram account again.', 'wptelegram-login' ) );
+			}
+			return;
 		}
 
-		return $this->save_user_data( $auth_data, $existing_user_id );
+		if ( $this->is_linking_allowed( $auth_data, $user ) ) {
+			return;
+		}
+
+		$telegram_user = Utils::get_user_by_telegram_id( $auth_data['id'] );
+
+		// Nothing to confirm if the account belongs to another user or if the data is not going to be saved.
+		if (
+			( $telegram_user instanceof WP_User && $telegram_user->ID !== $user->ID )
+			|| ! $this->always_update_user_data( $auth_data, $user->ID )
+		) {
+			return;
+		}
+
+		$this->render_link_confirmation( $auth_data, $user );
+	}
+
+	/**
+	 * Get the nonce action for linking a Telegram account.
+	 *
+	 * It includes the currently linked account, to ask again if that changes before the confirmation.
+	 *
+	 * @since x.y.z
+	 *
+	 * @param array   $auth_data The user data received from Telegram.
+	 * @param WP_User $user      The logged in user.
+	 *
+	 * @return string
+	 */
+	private static function get_link_nonce_action( $auth_data, $user ) {
+		$linked_id = get_user_meta( $user->ID, WPTELEGRAM_USER_ID_META_KEY, true );
+
+		return 'wptelegram_login_link_' . $auth_data['id'] . '_' . $linked_id;
+	}
+
+	/**
+	 * Whether the Telegram account is already linked to the user or the user has confirmed linking it.
+	 *
+	 * @since x.y.z
+	 *
+	 * @param array   $auth_data The user data received from Telegram.
+	 * @param WP_User $user      The logged in user.
+	 *
+	 * @return bool
+	 */
+	private function is_linking_allowed( $auth_data, $user ) {
+
+		$linked_id = (string) get_user_meta( $user->ID, WPTELEGRAM_USER_ID_META_KEY, true );
+
+		if ( (string) $auth_data['id'] === $linked_id ) {
+			return true;
+		}
+
+		$nonce = isset( $_POST[ self::LINK_NONCE_NAME ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::LINK_NONCE_NAME ] ) ) : '';
+
+		return (bool) wp_verify_nonce( $nonce, self::get_link_nonce_action( $auth_data, $user ) );
+	}
+
+	/**
+	 * Ask the logged in user to confirm linking the Telegram account and exit.
+	 *
+	 * The form is submitted to the current URL, so the Telegram data gets validated again.
+	 *
+	 * @since x.y.z
+	 *
+	 * @param array   $auth_data The user data received from Telegram.
+	 * @param WP_User $user      The logged in user.
+	 */
+	private function render_link_confirmation( $auth_data, $user ) {
+
+		$telegram_user = $auth_data['first_name'];
+		if ( ! empty( $auth_data['username'] ) ) {
+			$telegram_user .= ' (@' . $auth_data['username'] . ')';
+		}
+
+		$title = __( 'Connect Telegram account', 'wptelegram-login' );
+
+		$html  = '<h1>' . esc_html( $title ) . '</h1>';
+		$html .= '<p>' . sprintf(
+			/* translators: 1: Telegram name, 2: Telegram user ID, 3: WordPress username. */
+			esc_html__( 'Do you want to connect the Telegram account %1$s with ID %2$s to your account %3$s?', 'wptelegram-login' ),
+			'<strong>' . esc_html( $telegram_user ) . '</strong>',
+			'<strong>' . esc_html( $auth_data['id'] ) . '</strong>',
+			'<strong>' . esc_html( $user->user_login ) . '</strong>'
+		) . '</p>';
+
+		$linked_id = get_user_meta( $user->ID, WPTELEGRAM_USER_ID_META_KEY, true );
+		if ( $linked_id ) {
+			$linked_id_html  = '<strong>' . esc_html( $linked_id ) . '</strong>';
+			$linked_username = get_user_meta( $user->ID, WPTELEGRAM_USERNAME_META_KEY, true );
+
+			if ( $linked_username ) {
+				$notice = sprintf(
+					/* translators: 1: Telegram username, 2: Telegram user ID. */
+					esc_html__( 'The Telegram account %1$s with ID %2$s is currently connected and will be disconnected.', 'wptelegram-login' ),
+					'<strong>' . esc_html( '@' . $linked_username ) . '</strong>',
+					$linked_id_html
+				);
+			} else {
+				$notice = sprintf(
+					/* translators: %s: Telegram user ID. */
+					esc_html__( 'The Telegram account with ID %s is currently connected and will be disconnected.', 'wptelegram-login' ),
+					$linked_id_html
+				);
+			}
+			$html .= '<p>' . $notice . '</p>';
+		}
+
+		$html .= '<p>' . esc_html__( 'Once connected, the new Telegram account can be used to log in to your account. If you did not request this, please cancel.', 'wptelegram-login' ) . '</p>';
+		// Send the user where a successful login would.
+		$cancel_url = ! empty( $_REQUEST['redirect_to'] ) ? sanitize_url( wp_unslash( $_REQUEST['redirect_to'] ) ) : '';
+		$cancel_url = $cancel_url ? wp_validate_redirect( $cancel_url, home_url() ) : home_url();
+
+		$html .= '<form method="post">';
+		$html .= wp_nonce_field( self::get_link_nonce_action( $auth_data, $user ), self::LINK_NONCE_NAME, false, false );
+		$html .= '<button type="submit" class="button button-large">' . esc_html__( 'Connect', 'wptelegram-login' ) . '</button> ';
+		$html .= '<a href="' . esc_url( $cancel_url ) . '" class="button button-large">' . esc_html__( 'Cancel', 'wptelegram-login' ) . '</a>';
+		$html .= '</form>';
+
+		send_frame_options_header();
+		// The current URL contains the login data, so keep it out of the referrer.
+		header( 'Referrer-Policy: strict-origin' );
+
+		// phpcs:ignore WordPress.Security.EscapeOutput -- Already escaped above.
+		wp_die( $html, esc_html( $title ), [ 'response' => 200 ] );
 	}
 
 	/**
