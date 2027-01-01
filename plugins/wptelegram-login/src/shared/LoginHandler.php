@@ -30,7 +30,7 @@ class LoginHandler extends BaseClass {
 	/**
 	 * The name of the nonce field used to confirm linking a Telegram account.
 	 *
-	 * @since x.y.z
+	 * @since 1.11.18
 	 */
 	const LINK_NONCE_NAME = '_wptelegram_login_link_nonce';
 
@@ -530,7 +530,7 @@ class LoginHandler extends BaseClass {
 	/**
 	 * Whether to always update the existing user data.
 	 *
-	 * @since x.y.z
+	 * @since 1.11.18
 	 *
 	 * @param array    $auth_data        The user data received from Telegram.
 	 * @param int|NULL $existing_user_id Existing WP User ID.
@@ -557,7 +557,7 @@ class LoginHandler extends BaseClass {
 	/**
 	 * Ask for confirmation if the request is going to connect a new Telegram account to the logged in user.
 	 *
-	 * @since x.y.z
+	 * @since 1.11.18
 	 *
 	 * @param array $auth_data The user data received from Telegram.
 	 * @throws Exception The exception.
@@ -597,7 +597,7 @@ class LoginHandler extends BaseClass {
 	 *
 	 * It includes the currently linked account, to ask again if that changes before the confirmation.
 	 *
-	 * @since x.y.z
+	 * @since 1.11.18
 	 *
 	 * @param array   $auth_data The user data received from Telegram.
 	 * @param WP_User $user      The logged in user.
@@ -613,7 +613,7 @@ class LoginHandler extends BaseClass {
 	/**
 	 * Whether the Telegram account is already linked to the user or the user has confirmed linking it.
 	 *
-	 * @since x.y.z
+	 * @since 1.11.18
 	 *
 	 * @param array   $auth_data The user data received from Telegram.
 	 * @param WP_User $user      The logged in user.
@@ -638,7 +638,7 @@ class LoginHandler extends BaseClass {
 	 *
 	 * The form is submitted to the current URL, so the Telegram data gets validated again.
 	 *
-	 * @since x.y.z
+	 * @since 1.11.18
 	 *
 	 * @param array   $auth_data The user data received from Telegram.
 	 * @param WP_User $user      The logged in user.
